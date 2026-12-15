@@ -32,7 +32,9 @@ interchange format of OpenAPI 3.1, and it is what an MCP tool's `inputSchema` is
 | --- | --- |
 | 🌐 **[openpredicate.tech](https://openpredicate.tech)** | The website: the spec, the operator reference, and a playground that validates against the real grammar. |
 | 📘 **[open-predicate](https://github.com/OpenPredicate/open-predicate)** | The specification repository — the schema, `SPEC.md`, the test suite and the generator. |
-| 🔎 **[The schema](https://openpredicate.tech/schema/v0.4.0/open-predicate-schema.json)** | One file, no dependencies, served at its own `$id`. |
+| 🔎 **[The schema](https://openpredicate.tech/schema/v0.8.0/open-predicate-schema.json)** | One file, no dependencies, served at its own `$id`. |
+| 🐍 **[open-predicate-python](https://github.com/OpenPredicate/open-predicate-python)** | A validator and an SQLAlchemy Core compiler for SQLite and PostgreSQL, every operand bound. |
+| ☕ **[open-predicate-java](https://github.com/OpenPredicate/open-predicate-java)** | A validator, the filter-schema generator, a Spring Data JPA compiler and a Spring Boot starter. |
 | 🧪 **[Playground](https://openpredicate.tech/playground/)** | Write a filter, see it validated in your browser. |
 
 ## What this organisation is for
@@ -48,8 +50,9 @@ That goal sets the terms of the work:
   to a reference implementation — so independent implementations can actually agree. Nulls, paths,
   coercion, three-valued logic, safety limits and the error model are all pinned down.
 - **Servers declare what they cannot do.** Operators are grouped into
-  [profiles](https://openpredicate.tech/operators/), and a server publishes a capability document.
-  Implementing a subset honestly beats silently mistranslating.
+  [profiles](https://openpredicate.tech/operators/), every one optional. A server implements what
+  it accepts exactly and rejects the rest with an error that says what it does accept, and it may
+  publish a capability document. Implementing a subset honestly beats silently mistranslating.
 - **Every breaking change carries a migration note**, in
   [`CHANGELOG.md`](https://openpredicate.tech/changelog/). Pre-1.0, that is the deal in exchange for
   the version number.
@@ -63,8 +66,12 @@ That goal sets the terms of the work:
 ## Status
 
 **Pre-1.0.** The grammar, the operator set and profile grouping, the null and three-valued
-semantics, and the error model are stable enough to build against. Packages are not yet published to
-a registry — pin the versioned `$id`, or vendor the schema file.
+semantics, and the error model are stable enough to build against. The schema is on npm as
+[`@open-predicate/open-predicate`](https://www.npmjs.com/package/@open-predicate/open-predicate),
+the Python library on PyPI as [`openpredicate`](https://pypi.org/project/openpredicate/), and the
+Java library on Maven Central under
+[`tech.openpredicate`](https://central.sonatype.com/namespace/tech.openpredicate). Pin the versioned
+`$id`, or a package version.
 
 ## Contributing
 
